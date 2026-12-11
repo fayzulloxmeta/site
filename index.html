@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SNAKE.IO — Yoqimtoy O‘yinchoq Ilonlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- O'yin maydoni -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- O'yin vaqtidagi HUD interfeysi -->
+  <div id="hud" class="hidden">
+    <div class="hud-top-left">
+      <div class="stat-pill">
+        <span class="stat-label">OCHKO</span>
+        <span id="scoreVal" class="stat-value">100</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">UZUNLIK</span>
+        <span id="lengthVal" class="stat-value">22</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">O'LJA</span>
+        <span id="killsVal" class="stat-value">0</span>
+      </div>
+      <button id="soundToggleBtn" class="icon-btn" title="Ovozni yoqish / o'chirish">🔊</button>
+    </div>
+
+    <!-- Top 10 Reyting -->
+    <div class="leaderboard-card">
+      <div class="lb-header">
+        <span>🏆 TOP 10 O‘YINCHOQ</span>
+        <span id="aliveCount" class="alive-badge">25 tirik</span>
+      </div>
+      <ul id="leaderboardList" class="lb-list"></ul>
+    </div>
+
+    <!-- Mini-xarita -->
+    <div class="minimap-wrapper">
+      <canvas id="minimapCanvas" width="150" height="150"></canvas>
+    </div>
+
+    <!-- Tezlashish ko'rsatkichi -->
+    <div class="boost-indicator">
+      <span>Tezlashish: <b>SPACE</b> yoki <b>Sichqoncha tugmasi</b></span>
+    </div>
+
+    <!-- Mobil boshqaruv elementlari -->
+    <div id="mobileControls" class="mobile-controls">
+      <div id="joystickZone" class="joystick-zone">
+        <div id="joystickBase" class="joystick-base">
+          <div id="joystickStick" class="joystick-stick"></div>
+        </div>
+      </div>
+      <button id="mobileBoostBtn" class="mobile-boost-btn">⚡ TEZLASH</button>
+    </div>
+  </div>
+
+  <!-- Bosh menyu (Start Screen) -->
+  <div id="startMenu" class="overlay-screen">
+    <div class="menu-card">
+      <div class="logo-badge">TOY & PLUSH 2D ARENA</div>
+      <h1 class="game-title">SNAKE<span>.IO</span></h1>
+      <p class="game-subtitle">Shirin mevalarni yeng, yumshoq o‘yinchoq iloningizni o‘stiring va eng katta o‘yinchoqqa aylaning!</p>
+
+      <div class="input-group">
+        <label for="playerNameInput">O‘yinchi ismi</label>
+        <input type="text" id="playerNameInput" maxlength="16" placeholder="Ismingizni kiriting..." value="Pippa" autocomplete="off" />
+      </div>
+
+      <div class="input-group">
+        <label>O‘yinchoq ilon rangini tanlang</label>
+        <div id="skinSelector" class="skin-grid"></div>
+      </div>
+
+      <button id="playBtn" class="primary-btn">
+        <span>▶ O‘YINNI BOSHLASH</span>
+      </button>
+
+      <div class="controls-hint">
+        <span>🖱️ <b>Kompyuter:</b> Sichqoncha bilan buriling, <b>SPACE</b> bilan tezlashing</span>
+        <span>📱 <b>Telefon:</b> Joystick va <b>⚡</b> tugmasidan foydalaning</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over oynasi -->
+  <div id="gameOverMenu" class="overlay-screen hidden">
+    <div class="menu-card gameover-card">
+      <div class="gameover-badge">O‘YIN TUGADI</div>
+      <h2 id="deathReason" class="gameover-title">Boshqa o‘yinchoqqa urildingiz!</h2>
+
+      <div class="final-stats-grid">
+        <div class="final-stat">
+          <span class="f-label">YAKUNIY OCHKO</span>
+          <span id="finalScore" class="f-val highlight">0</span>
+        </div>
+        <div class="final-stat">
+          <span class="f-label">ENG KATTA UZUNLIK</span>
+          <span id="finalLength" class="f-val">0</span>
+        </div>
+        <div class="final-stat">
+          <span class="f-label">MAG‘LUB ETILGANLAR</span>
+          <span id="finalKills" class="f-val">0</span>
+        </div>
+        <div class="final-stat">
+          <span class="f-label">YASHAGAN VAQT</span>
+          <span id="finalTime" class="f-val">0s</span>
+        </div>
+      </div>
+
+      <button id="restartBtn" class="primary-btn">
+        <span>↻ QAYTA O‘YNASH (RESTART)</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
